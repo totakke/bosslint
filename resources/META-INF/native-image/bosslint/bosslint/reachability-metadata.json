@@ -1,0 +1,21 @@
+{
+  "reflection": [
+    {
+      "type": "org.eclipse.jgit.internal.JGitText",
+      "allPublicConstructors": true,
+      "allPublicFields": true
+    },
+    {"type": "org.eclipse.jgit.diff.DiffAlgorithm$SupportedAlgorithm", "methods": [{"name": "values", "parameterTypes": []}]},
+    {"type": "org.eclipse.jgit.lib.CoreConfig$AutoCRLF", "methods": [{"name": "values", "parameterTypes": []}]},
+    {"type": "org.eclipse.jgit.lib.CoreConfig$CheckStat", "methods": [{"name": "values", "parameterTypes": []}]},
+    {"type": "org.eclipse.jgit.lib.CoreConfig$EOL", "methods": [{"name": "values", "parameterTypes": []}]},
+    {"type": "org.eclipse.jgit.lib.CoreConfig$HideDotFiles", "methods": [{"name": "values", "parameterTypes": []}]},
+    {"type": "org.eclipse.jgit.lib.CoreConfig$SymLinks", "methods": [{"name": "values", "parameterTypes": []}]},
+    {"type": "org.eclipse.jgit.lib.CoreConfig$TrustStat", "methods": [{"name": "values", "parameterTypes": []}]},
+    {"type": "org.eclipse.jgit.util.sha1.SHA1$Sha1Implementation", "methods": [{"name": "values", "parameterTypes": []}]}
+  ],
+  "resources": [
+    {"glob": "org/eclipse/jgit/internal/JGitText*.properties"},
+    {"bundle": "org.eclipse.jgit.internal.JGitText"}
+  ]
+}
