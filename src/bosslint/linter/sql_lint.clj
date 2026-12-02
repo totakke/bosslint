@@ -10,10 +10,12 @@
 
   (lint [{:keys [files]} conf]
     (when (linter/check-command "sql-lint")
-      (doseq [file files]
-        (let [args (concat ["sql-lint"]
-                           (:command-options conf)
-                           [(:absolute-path file)])]
-          (if (zero? (apply process/run args))
-            :success
-            :error))))))
+      (let [exits (mapv (fn [file]
+                          (let [args (concat ["sql-lint"]
+                                             (:command-options conf)
+                                             [(:absolute-path file)])]
+                            (apply process/run args)))
+                        files)]
+        (if (every? zero? exits)
+          :success
+          :error)))))
