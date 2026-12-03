@@ -6,7 +6,7 @@
   (name [] "commitlint")
 
   (files [file-group _]
-    [:dummy])
+    (get file-group :commit))
 
   (lint [{:keys [ref1 ref2]} _]
     (when (and ref1 (linter/check-command "commitlint"))

@@ -51,6 +51,13 @@
                 {:git-path s
                  :absolute-path (str top-dir "/" s)})))))
 
+(defn- commit-range
+  "Returns a pseudo file entry representing commits between refs, which is
+  grouped as `:commit` type for linters checking commits."
+  [{:keys [ref1 ref2]}]
+  [{:git-path (str ref1 ".." (or ref2 "HEAD"))
+    :type :commit}])
+
 (defn- desc-files [files]
   (->> (map :git-path files)
        (map #(str "  " %))
@@ -66,11 +73,14 @@
   (binding [linter/*verbose?* (:verbose options)
             process/*working-directory* (:directory options)]
     (let [diff-files (enum-files ref1 ref2)
-          file-group (->> diff-files
-                          (mapcat (fn [{:keys [git-path] :as m}]
-                                    (map #(assoc m :type %)
-                                         (linter/path->types git-path))))
-                          (group-by :type))
+          diff {:ref1 (when-not (#{":all" ":staged"} ref1) ref1)
+                :ref2 ref2}
+          file-group (cond-> (->> diff-files
+                                  (mapcat (fn [{:keys [git-path] :as m}]
+                                            (map #(assoc m :type %)
+                                                 (linter/path->types git-path))))
+                                  (group-by :type))
+                       (:ref1 diff) (assoc :commit (commit-range diff)))
           conf (if (:config options)
                  (config/load-config (:config options))
                  (config/load-config))
@@ -78,8 +88,6 @@
                             (comp (set (:linter options)) name)
                             #(not (:disabled? (get conf (keyword (name %))))))
           linters (filter enabled-linter? (list-linters))
-          diff {:ref1 (when-not (#{":all" ":staged"} ref1) ref1)
-                :ref2 ref2}
           statuses (atom #{})]
       (when linter/*verbose?*
         (->> ["Enabled linters:"
