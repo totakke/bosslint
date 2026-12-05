@@ -10,8 +10,12 @@
 
   (lint [{:keys [files]} conf]
     (when (linter/check-command "jsonlint")
-      (doseq [file files]
-        (let [args (concat ["jsonlint" (:absolute-path file)]
-                           (:command-options conf))]
-          (println (str (:git-path file) ":"))
-          (apply process/run args))))))
+      (let [exits (mapv (fn [file]
+                          (let [args (concat ["jsonlint" (:absolute-path file)]
+                                             (:command-options conf))]
+                            (println (str (:git-path file) ":"))
+                            (apply process/run args)))
+                        files)]
+        (if (every? zero? exits)
+          :success
+          :error)))))
