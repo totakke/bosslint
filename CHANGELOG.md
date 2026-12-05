@@ -5,10 +5,16 @@
 ### Added
 
 - Add Ruff linter. [#12](https://github.com/totakke/bosslint/pull/12)
+- Add install-hook command to install a Git pre-commit hook. [#13](https://github.com/totakke/bosslint/pull/13)
 
 ### Changed
 
 - Use tools.deps.edn instead of tools.deps. [#11](https://github.com/totakke/bosslint/pull/11)
+
+### Fixed
+
+- Fix jsonlint and sql-lint ignoring lint results. [#14](https://github.com/totakke/bosslint/pull/14)
+- Skip commitlint when no commit range is specified. [#15](https://github.com/totakke/bosslint/pull/15)
 
 ## [0.10.159] - 2026-09-12
 
