@@ -1,6 +1,7 @@
 (ns bosslint.main
   (:require [bosslint.config :as config]
             [bosslint.git :as git]
+            [bosslint.hook :as hook]
             [bosslint.linter :as linter]
             (bosslint.linter actionlint
                              ansible-lint
@@ -172,6 +173,47 @@
       (exit (if ok? 0 1) exit-message)
       (run-check ref1 ref2 options))))
 
+;; install-hook
+
+(def install-hook-cmd-options
+  [["-C" "--directory DIR" "Specify an alternate working directory"
+    :default "."]
+   ["-f" "--force" "Overwrite an existing pre-commit hook"]
+   ["-w" "--allow-warnings" "Abort a commit only on errors, not on warnings"]
+   ["-h" "--help" "Print this help and exit"]])
+
+(defn install-hook-cmd-usage [options-summary]
+  (->> ["Usage: bosslint install-hook [<options>]"
+        ""
+        "Install a Git pre-commit hook running `bosslint check :staged`."
+        ""
+        "Options:"
+        options-summary]
+       (string/join \newline)))
+
+(defn validate-install-hook-cmd-args [args]
+  (let [{:keys [options arguments errors summary]}
+        (cli/parse-opts args install-hook-cmd-options)]
+    (cond
+      (:help options)
+      {:exit-message (install-hook-cmd-usage summary) :ok? true}
+
+      errors
+      {:exit-message (error-msg errors)}
+
+      (empty? arguments)
+      {:options options}
+
+      :else
+      {:exit-message (install-hook-cmd-usage summary)})))
+
+(defn install-hook-cmd [args]
+  (let [{:keys [options exit-message ok?]} (validate-install-hook-cmd-args args)]
+    (if exit-message
+      (exit (if ok? 0 1) exit-message)
+      (binding [process/*working-directory* (:directory options)]
+        (println "Installed pre-commit hook:" (str (hook/install options)))))))
+
 ;; linters
 
 (defn linters-cmd [_]
@@ -186,6 +228,7 @@
 
 (def commands
   [["check" "Check files"]
+   ["install-hook" "Install a Git pre-commit hook"]
    ["linters" "Show linters"]])
 
 (defn usage [options-summary commands-summary]
@@ -227,8 +270,9 @@
       (exit (if ok? 0 1) exit-message)
       (try
         (case command
-          :check   (check-cmd arguments)
-          :linters (linters-cmd arguments))
+          :check        (check-cmd arguments)
+          :install-hook (install-hook-cmd arguments)
+          :linters      (linters-cmd arguments))
         (System/exit 0)
         (catch Exception e
           (exit (:status (ex-data e) 1) (ex-message e)))))))

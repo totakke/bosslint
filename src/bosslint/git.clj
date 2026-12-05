@@ -39,3 +39,9 @@
   (assert-command "git")
   (-> (process/exec "git" "rev-parse" "--show-toplevel")
       string/trim-newline))
+
+(defn hooks-dir
+  []
+  (assert-command "git")
+  (-> (process/exec "git" "rev-parse" "--git-path" "hooks")
+      string/trim-newline))

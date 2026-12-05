@@ -97,9 +97,19 @@ shown by `bosslint linters` command or are found in
 
 ### Git hooks
 
-Bosslint works well as a Git `pre-commit` hook. Create `.git/hooks/pre-commit`
-with the following script and make it executable with
-`chmod +x .git/hooks/pre-commit`.
+Bosslint works well as a Git `pre-commit` hook. `bosslint install-hook` command
+installs the hook into the current Git repository.
+
+```sh
+bosslint install-hook
+```
+
+The command refuses to overwrite an existing `pre-commit` hook and prints lines
+you can add to the existing hook instead. Use `--force` to overwrite it. The
+hook directory respects Git's `core.hooksPath` setting.
+
+Alternatively, create `.git/hooks/pre-commit` with the following script and
+make it executable with `chmod +x .git/hooks/pre-commit`.
 
 ```sh
 #!/bin/sh
@@ -110,7 +120,8 @@ exec bosslint check :staged
 `bosslint check :staged` lints only the files staged in the Git index, so
 unstaged changes do not affect the result. The commit is aborted when the
 command exits with a non-zero status, i.e., when any linter reports errors or
-warnings. To allow warnings and abort only on errors, check the
+warnings. To allow warnings and abort only on errors, install the hook with
+`bosslint install-hook --allow-warnings`, or check the
 [exit code](#exit-codes) explicitly.
 
 ```sh
