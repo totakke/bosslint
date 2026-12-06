@@ -77,7 +77,7 @@
                    (some #(re-find % git-path) excludes)))))
 
   (lint [{:keys [files]} conf]
-    (let [top-dir (git/top-dir)]
+    (let [top-dir (git/top-dir (git/load-repo process/*working-directory*))]
       (binding [process/*working-directory* top-dir]
         (if-let [f (cond
                      (and (process/command-exists? "lein")
