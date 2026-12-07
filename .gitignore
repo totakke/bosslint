@@ -3,3 +3,4 @@
 /.cpcache
 
 /reports
+/.clj-kondo/.cache
