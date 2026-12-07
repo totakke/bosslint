@@ -3,6 +3,7 @@
             [bosslint.linter :as linter]
             [bosslint.linter.eastwood :as e]
             [bosslint.process :as process]
+            [bosslint.test-helper :refer [with-git-repo write!]]
             [clojure.string :as string]
             [clojure.test :refer [are deftest is testing]]))
 
@@ -22,13 +23,10 @@
     "src/cljs/foo/bar/foobar.cljs"))
 
 (deftest lint-test
-  (fs/with-temp-dir [tmp {:prefix "bosslint-eastwood"}]
-    (let [dir (fs/canonicalize tmp)
-          sub-dir (fs/create-dirs (fs/path dir "src" "foo"))
+  (with-git-repo [dir]
+    (write! dir "deps.edn" (pr-str {:aliases {:dev {:extra-paths ["dev"]}}}))
+    (let [sub-dir (fs/create-dirs (fs/path dir "src" "foo"))
           calls (atom [])]
-      (process/exec {:dir (str dir)} "git" "init" "-q" "--template=")
-      (spit (fs/file dir "deps.edn")
-            (pr-str {:aliases {:dev {:extra-paths ["dev"]}}}))
       (with-redefs [process/command-exists? #{"clojure"}
                     linter/leiningen-project? (constantly false)
                     linter/clojure-project? (constantly true)

@@ -2,12 +2,12 @@
   (:require [babashka.fs :as fs]
             [bosslint.hook :as hook]
             [bosslint.process :as process]
+            [bosslint.test-helper :refer [with-git-repo]]
             [clojure.string :as string]
             [clojure.test :refer [deftest is testing]]))
 
 (deftest install-test
-  (fs/with-temp-dir [dir {:prefix "bosslint-hook"}]
-    (process/exec {:dir (str dir)} "git" "init" "-q" "--template=")
+  (with-git-repo [dir]
     (let [hook-file (fs/file dir ".git" "hooks" "pre-commit")]
       (binding [process/*working-directory* (str dir)]
         (testing "installs an executable pre-commit hook"
