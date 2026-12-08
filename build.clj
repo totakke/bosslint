@@ -11,7 +11,7 @@
   (b/delete {:path "target"}))
 
 (defn uber [_]
-  (b/copy-dir {:src-dirs ["src"]
+  (b/copy-dir {:src-dirs ["src" "resources"]
                :target-dir class-dir})
   (b/write-file {:path (str class-dir "/VERSION")
                  :string version})
@@ -32,7 +32,7 @@
     (b/process {:command-args [native-image-bin "-jar" uber-file bin-file
                                "--diagnostics-mode"
                                "--initialize-at-build-time"
-                               "--initialize-at-run-time=org.apache.http.impl.auth.NTLMEngineImpl"
+                               "--initialize-at-run-time=org.apache.http.impl.auth.NTLMEngineImpl,org.eclipse.jgit"
                                "--no-fallback"]})))
 
 (defn bin [_]

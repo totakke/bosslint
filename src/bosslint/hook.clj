@@ -47,11 +47,9 @@ status=$?
 
 (defn- hook-file
   ^File []
-  (let [dir (io/file (git/hooks-dir))
-        dir (if (.isAbsolute dir)
-              dir
-              (io/file process/*working-directory* dir))]
-    (io/file dir "pre-commit")))
+  (-> (git/load-repo process/*working-directory*)
+      git/hooks-dir
+      (io/file "pre-commit")))
 
 (defn install
   "Installs a Git pre-commit hook running `bosslint check :staged`. Throws an

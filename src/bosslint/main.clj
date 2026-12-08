@@ -43,11 +43,12 @@
   (sort-by name (descendants :bosslint/linter)))
 
 (defn enum-files [ref1 ref2]
-  (let [top-dir (git/top-dir)]
+  (let [repo (git/load-repo process/*working-directory*)
+        top-dir (git/top-dir repo)]
     (->> (cond
-           (= ref1 ":all") (git/ls-files)
-           (= ref1 ":staged") (git/diff-cached)
-           :else (git/diff ref1 ref2))
+           (= ref1 ":all") (git/ls-files repo)
+           (= ref1 ":staged") (git/diff-cached repo)
+           :else (git/diff repo ref1 ref2))
          (map (fn [s]
                 {:git-path s
                  :absolute-path (str top-dir "/" s)})))))

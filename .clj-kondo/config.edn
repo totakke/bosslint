@@ -1,0 +1,5 @@
+{:linters {:unresolved-symbol {:exclude [(babashka.fs/with-temp-dir)]}
+           :unsorted-required-namespaces {:level :warning}
+           :unused-binding {:exclude-defmulti-args true}}
+ :lint-as {bosslint.linter/deflinter clj-kondo.lint-as/def-catch-all
+           bosslint.test-helper/with-git-repo clojure.core/fn}}
