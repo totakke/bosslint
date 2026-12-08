@@ -10,6 +10,7 @@
 ### Changed
 
 - Use tools.deps.edn instead of tools.deps. [#11](https://github.com/totakke/bosslint/pull/11)
+- Use JGit instead of the git command. [#16](https://github.com/totakke/bosslint/pull/16)
 
 ### Fixed
 
