@@ -42,9 +42,8 @@
 (defn- list-linters []
   (sort-by name (descendants :bosslint/linter)))
 
-(defn enum-files [ref1 ref2]
-  (let [repo (git/load-repo process/*working-directory*)
-        top-dir (git/top-dir repo)]
+(defn enum-files [repo ref1 ref2]
+  (let [top-dir (git/top-dir repo)]
     (->> (cond
            (= ref1 ":all") (git/ls-files repo)
            (= ref1 ":staged") (git/diff-cached repo)
@@ -74,7 +73,8 @@
   [ref1 ref2 options]
   (binding [linter/*verbose?* (:verbose options)
             process/*working-directory* (:directory options)]
-    (let [diff-files (enum-files ref1 ref2)
+    (let [repo (git/load-repo process/*working-directory*)
+          diff-files (enum-files repo ref1 ref2)
           diff {:ref1 (when-not (#{":all" ":staged"} ref1) ref1)
                 :ref2 ref2}
           file-group (cond-> (->> diff-files
@@ -83,9 +83,8 @@
                                                  (linter/path->types git-path))))
                                   (group-by :type))
                        (:ref1 diff) (assoc :commit (commit-range diff)))
-          conf (if (:config options)
-                 (config/load-config (:config options))
-                 (config/load-config))
+          conf (config/load-config {:file (:config options)
+                                    :project-dir (git/top-dir repo)})
           enabled-linter? (if (:linter options)
                             (comp (set (:linter options)) name)
                             #(not (:disabled? (get conf (keyword (name %))))))

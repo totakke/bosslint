@@ -166,17 +166,28 @@ Use `git commit --no-verify` to skip the hook temporarily.
 
 ### Configuration
 
-Bosslint implicitly finds and loads a configuration file in the following order.
+Bosslint implicitly finds and loads a user configuration file in the following
+order.
 
 1. `$XDG_CONFIG_HOME/bosslint/config.edn`
 2. `$HOME/.config/bosslint/config.edn`
 3. `$HOME/.bosslint/config.edn`
 
-Alternatively, you can specify a configuration file with `--config` option.
+Bosslint also loads a project configuration file, `.bosslint/config.edn` in the
+top directory of the Git repository, and merges it over the user configuration.
+You can commit the file to share the configuration with your team.
+
+Alternatively, you can specify a configuration file with `--config` option. In
+that case, Bosslint loads only the specified file, ignoring the user and project
+configuration files.
 
 ```sh
 bosslint check --config path/to/config.edn ref1 ref2
 ```
+
+Configurations are merged per linter, and each option replaces the earlier one
+as a whole. For example, `:command-options` in the project configuration
+replaces the one in the user configuration.
 
 The configuration file must be written in Extensible Data Notation (EDN) format,
 e.g.,
