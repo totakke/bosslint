@@ -35,10 +35,12 @@
 
 (defn merge-configs
   "Merges configs from left to right. Each linter config is merged shallowly,
-  so a later option replaces an earlier one as a whole."
+  so a later option replaces an earlier one as a whole. nil configs are
+  ignored. Always returns a map."
   [& configs]
   (apply merge-with
          (fn [a b] (if (and (map? a) (map? b)) (merge a b) b))
+         {}
          configs))
 
 (defn load-config
@@ -57,4 +59,4 @@
           (map #(.getCanonicalFile ^File %))
           distinct
           (map read-config)
-          (apply merge-configs {})))))
+          (apply merge-configs)))))

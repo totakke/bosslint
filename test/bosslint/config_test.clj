@@ -2,7 +2,7 @@
   (:require [babashka.fs :as fs]
             [bosslint.config :as config]
             [bosslint.test-helper :refer [write!]]
-            [clojure.test :refer [deftest is testing]]))
+            [clojure.test :refer [are deftest is testing]]))
 
 (deftest merge-configs-test
   (is (= {:a {:disabled? true, :version "2"}
@@ -13,7 +13,18 @@
            :b {:command-options ["--old" "--older"]}}
           {:a {:disabled? true}
            :b {:command-options ["--new"]}
-           :c {:disabled? true}}))))
+           :c {:disabled? true}})))
+  (testing "returns an empty map without configs"
+    (is (= {} (config/merge-configs)))
+    (is (= {} (config/merge-configs nil)))
+    (is (= {} (config/merge-configs {} {}))))
+  (testing "ignores empty and nil configs"
+    (are [configs] (= {:a {:disabled? true}}
+                      (apply config/merge-configs configs))
+      [{} {:a {:disabled? true}}]
+      [{:a {:disabled? true}} {}]
+      [nil {:a {:disabled? true}}]
+      [{:a {:disabled? true}} nil])))
 
 (deftest load-config-test
   (fs/with-temp-dir [tmp {:prefix "bosslint-config"}]
