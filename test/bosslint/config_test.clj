@@ -58,4 +58,14 @@
             (is (= 1 (count @read-files))))))
       (testing "returns an empty map without any config"
         (with-redefs [config/user-config-dirs (constantly [])]
-          (is (= {} (config/load-config {:project-dir (fs/file dir "none")}))))))))
+          (is (= {} (config/load-config {:project-dir (fs/file dir "none")})))))
+      (testing "treats an empty config as an empty map"
+        (let [empty-dir (fs/file dir "empty")]
+          (write! empty-dir "config.edn" ";; no settings\n")
+          (with-redefs [config/user-config-dirs (constantly [empty-dir])]
+            (is (= {} (config/load-config)))
+            (is (= {:cljfmt {:disabled? false}
+                    :yamllint {:command-options ["--strict"]}}
+                   (config/load-config {:project-dir project-dir}))))
+          (is (= {} (config/load-config
+                     {:file (str (fs/file empty-dir "config.edn"))}))))))))

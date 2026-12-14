@@ -28,8 +28,10 @@
       f)))
 
 (defn read-config
+  "Reads a configuration file. Returns an empty map if the file has no
+  content."
   [file]
-  (edn/read-string (slurp file)))
+  (or (edn/read-string (slurp file)) {}))
 
 (defn merge-configs
   "Merges configs from left to right. Each linter config is merged shallowly,
