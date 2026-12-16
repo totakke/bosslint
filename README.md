@@ -2,12 +2,22 @@
 
 [![build](https://github.com/totakke/bosslint/actions/workflows/build.yml/badge.svg)](https://github.com/totakke/bosslint/actions/workflows/build.yml)
 
-One command to run multiple linters under Git version control
+Run all your linters on Git-changed files with one command. Zero config, single
+native binary.
 
 > Good health is the most important thing. More than success, more than money,
 > more than power.
 >
 > &mdash; Hyman Roth / The Godfather Part II
+
+## Features
+
+- **Only changed files**: compare any Git refs, or check staged files
+- **No config file required**: runs the linters you already have installed, and
+  can be customized per user or per project
+- **Multi-language**: supports linters for Clojure, Python, Shell, Docker,
+  Terraform, YAML, and more
+- **Single native binary**: no runtime required for Bosslint itself
 
 ## Preview
 
@@ -23,19 +33,20 @@ brew install totakke/tap/bosslint
 
 ### Manual install
 
-OS & arch:
+| OS    | Architecture          | `[os]_[arch]`   |
+| ----- | --------------------- | --------------- |
+| macOS | arm64 (Apple silicon) | `macos_aarch64` |
+| Linux | x86_64                | `linux_amd64`   |
+| Linux | arm64                 | `linux_aarch64` |
 
-- `os`:
-  - Mac OS - `macos`
-  - Linux - `linux`
-- `arch`:
-  - amd64 / x86_64  - `amd64`
-  - aarch64 / arm64  - `aarch64`
+> [!NOTE]
+> Intel Macs are no longer supported. The last version with a prebuilt binary is
+> v0.9.146.
 
 Download & install:
 
 ```sh
-curl -sSL https://github.com/totakke/bosslint/releases/download/v0.10.159/bosslint_[os]_[arch] -o bosslint
+curl -sSL https://github.com/totakke/bosslint/releases/download/v0.11.192/bosslint_[os]_[arch] -o bosslint
 chmod +x bosslint
 mv bosslint [/your/PATH/dir/]
 ```

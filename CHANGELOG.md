@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.11.192] - 2026-12-16
+
 ### Added
 
 - Add Ruff linter. [#12](https://github.com/totakke/bosslint/pull/12)
@@ -29,6 +31,10 @@
 
 - ansible-lint: scope to Ansible YAML by path with include/exclude. [#7](https://github.com/totakke/bosslint/pull/7)
 - Update dependencies and CI actions. [#8](https://github.com/totakke/bosslint/pull/8)
+
+### Removed
+
+- Remove prebuilt binary for macOS amd64 (Intel).
 
 ## [0.9.146] - 2026-02-28
 
@@ -159,7 +165,8 @@
 
 First release.
 
-[Unreleased]: https://github.com/totakke/bosslint/compare/v0.10.159...HEAD
+[Unreleased]: https://github.com/totakke/bosslint/compare/v0.11.192...HEAD
+[0.11.192]: https://github.com/totakke/bosslint/compare/v0.10.159...v0.11.192
 [0.10.159]: https://github.com/totakke/bosslint/compare/v0.9.146...v0.10.159
 [0.9.146]: https://github.com/totakke/bosslint/compare/v0.8.137...v0.9.146
 [0.8.137]: https://github.com/totakke/bosslint/compare/v0.7.130...v0.8.137
