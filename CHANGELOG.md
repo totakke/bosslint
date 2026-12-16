@@ -6,6 +6,7 @@
 
 - Add Ruff linter. [#12](https://github.com/totakke/bosslint/pull/12)
 - Add install-hook command to install a Git pre-commit hook. [#13](https://github.com/totakke/bosslint/pull/13)
+- Load project configuration from .bosslint/config.edn. [#17](https://github.com/totakke/bosslint/pull/17)
 
 ### Changed
 
@@ -16,6 +17,7 @@
 
 - Fix jsonlint and sql-lint ignoring lint results. [#14](https://github.com/totakke/bosslint/pull/14)
 - Skip commitlint when no commit range is specified. [#15](https://github.com/totakke/bosslint/pull/15)
+- Fix kubeval and dartanalyzer ignoring lint results. [#18](https://github.com/totakke/bosslint/pull/18)
 
 ## [0.10.159] - 2026-09-12
 
