@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Add kubeconform and dart analyze linters. [#19](https://github.com/totakke/bosslint/pull/19)
+
 ## [0.11.192] - 2026-12-16
 
 ### Added
