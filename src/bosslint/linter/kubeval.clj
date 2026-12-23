@@ -1,80 +1,19 @@
 (ns bosslint.linter.kubeval
   (:require [bosslint.linter :as linter :refer [deflinter]]
+            [bosslint.linter.kubeconform :as kubeconform]
             [bosslint.process :as process]
-            [clj-yaml.core :as yaml]
-            [clojure.string :as string]))
+            [io.aviso.ansi :as ansi]))
 
-;; kubectl api-resources
-(def ^:private kube-kinds
-  #{"Binding"
-    "ComponentStatus"
-    "ConfigMap"
-    "Endpoints"
-    "Event"
-    "LimitRange"
-    "Namespace"
-    "Node"
-    "PersistentVolumeClaim"
-    "PersistentVolume"
-    "Pod"
-    "PodTemplate"
-    "ReplicationController"
-    "ResourceQuota"
-    "Secret"
-    "ServiceAccount"
-    "Service"
-    "MutatingWebhookConfiguration"
-    "ValidatingWebhookConfiguration"
-    "CustomResourceDefinition"
-    "APIService"
-    "ControllerRevision"
-    "DaemonSet"
-    "Deployment"
-    "ReplicaSet"
-    "StatefulSet"
-    "TokenReview"
-    "LocalSubjectAccessReview"
-    "SelfSubjectAccessReview"
-    "SelfSubjectRulesReview"
-    "SubjectAccessReview"
-    "HorizontalPodAutoscaler"
-    "CronJob"
-    "Job"
-    "CertificateSigningRequest"
-    "Lease"
-    "ENIConfig"
-    "EndpointSlice"
-    "Ingress"
-    "NetworkPolicy"
-    "RuntimeClass"
-    "PodDisruptionBudget"
-    "PodSecurityPolicy"
-    "ClusterRoleBinding"
-    "ClusterRole"
-    "RoleBinding"
-    "Role"
-    "PriorityClass"
-    "CSIDriver"
-    "CSINode"
-    "StorageClass"
-    "olumeAttachment"})
-
-(defn- kube-yaml?
-  [{:keys [absolute-path]}]
-  (->> (string/split (slurp absolute-path) #"---\n")
-       (map yaml/parse-string)
-       (map :kind)
-       (some kube-kinds)
-       boolean))
-
+;; Deprecated: kubeval is no longer maintained. Use kubeconform instead.
 (deflinter :linter/kubeval
   (name [] "kubeval")
 
   (files [file-group _]
     (->> (linter/select-files file-group [:yaml])
-         (filter kube-yaml?)))
+         (filter kubeconform/kube-yaml?)))
 
   (lint [{:keys [files]} conf]
+    (println (ansi/yellow "kubeval is deprecated, use kubeconform instead"))
     (when (linter/check-command "kubeval")
       (let [args (concat ["kubeval"]
                          (:command-options conf)

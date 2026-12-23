@@ -29,6 +29,11 @@
  :cljstyle
  {:disabled? false}
 
+ :dart-analyze
+ {:disabled? false
+  :command-options ["--fatal-infos"]}
+
+ ;; Deprecated: use :dart-analyze instead.
  :dartanalyzer
  {:disabled? false
   :command-options ["--no-hints"]}
@@ -53,6 +58,11 @@
  {:disabled? false
   :command-options ["-q"]}
 
+ :kubeconform
+ {:disabled? false
+  :command-options ["-strict" "-ignore-missing-schemas"]}
+
+ ;; Deprecated: use :kubeconform instead.
  :kubeval
  {:disabled? false
   :command-options ["--strict"]}

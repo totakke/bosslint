@@ -10,6 +10,7 @@
                              cljfmt
                              cljstyle
                              commitlint
+                             dart-analyze
                              dartanalyzer
                              dclint
                              dotenv-linter
@@ -17,6 +18,7 @@
                              flake8
                              hadolint
                              jsonlint
+                             kubeconform
                              kubeval
                              markdownlint
                              ruff

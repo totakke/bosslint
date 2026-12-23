@@ -158,14 +158,16 @@ Use `git commit --no-verify` to skip the hook temporarily.
 | [cljfmt](https://github.com/weavejester/cljfmt) | `cljfmt` | `**/*.{clj,cljc,cljs}` |
 | [cljstyle](https://github.com/greglook/cljstyle) | `cljstyle` | `**/*.{clj,cljc,cljs}` |
 | [commitlint](https://commitlint.js.org/) | `commitlint` | Commit messages |
-| [dartanalyzer](https://dart.dev/tools/dartanalyzer) | `dartanalyzer` | `**/*.dart` |
+| [dart analyze](https://dart.dev/tools/dart-analyze) | `dart-analyze` | `**/*.dart` |
+| [dartanalyzer](https://dart.dev/tools/dartanalyzer) (deprecated) | `dartanalyzer` | `**/*.dart` |
 | [Docker Compose Linter](https://github.com/zavoloklom/docker-compose-linter) | `dclint` | `**/(docker-)compose.{yaml,yml}` |
 | [dotenv-linter](https://dotenv-linter.github.io/) | `dotenv-linter` | `**/.env` |
 | [Eastwood](https://github.com/jonase/eastwood) | `eastwood` | `**/*.{clj,cljc}` |
 | [Flake8](https://flake8.pycqa.org/) | `flake8` | `**/*.py` |
 | [hadolint](https://github.com/hadolint/hadolint) | `hadolint` | `**/Dockerfile` |
 | [jsonlint](https://github.com/zaach/jsonlint) | `jsonlint` | `**/*.json` |
-| [kubeval](https://www.kubeval.com/) | `kubeval` | `**/*.{yaml,yml}` |
+| [kubeconform](https://github.com/yannh/kubeconform) | `kubeconform` | `**/*.{yaml,yml}` |
+| [kubeval](https://www.kubeval.com/) (deprecated) | `kubeval` | `**/*.{yaml,yml}` |
 | [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli) | `markdownlint` | `**/*.{markdown,md}` |
 | [Ruff](https://docs.astral.sh/ruff/) | `ruff` | `**/*.{ipynb,py,pyi}` |
 | [ShellCheck](https://www.shellcheck.net/) | `shellcheck` | `**/*.sh` |
