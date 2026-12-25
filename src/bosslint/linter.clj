@@ -34,6 +34,7 @@
    #"(^|/)\.env$" :dot-env
    #"\.ipynb$" :jupyter
    #"\.java$" :java
+   #"\.[cm]?jsx?$" :javascript
    #"\.json$" :json
    #"\.(md|markdown)$" :markdown
    #"\.py$" :python
@@ -43,6 +44,7 @@
    #"\.sql$" :sql
    #"\.swift$" :swift
    #"\.tf$" :terraform
+   #"\.[cm]?tsx?$" :typescript
    #"^\.github/workflows/.+\.ya?ml$" :workflow
    #"(^|/)(playbooks?|roles/[^/]+/(tasks|handlers|meta|vars|defaults)|(group|host)_vars|inventories)/.+\.ya?ml$" :ansible
    #"(^|/)(site|playbook|inventory)\.ya?ml$" :ansible

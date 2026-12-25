@@ -15,6 +15,7 @@
                              dclint
                              dotenv-linter
                              eastwood
+                             eslint
                              flake8
                              hadolint
                              jsonlint

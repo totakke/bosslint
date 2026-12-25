@@ -163,6 +163,7 @@ Use `git commit --no-verify` to skip the hook temporarily.
 | [Docker Compose Linter](https://github.com/zavoloklom/docker-compose-linter) | `dclint` | `**/(docker-)compose.{yaml,yml}` |
 | [dotenv-linter](https://dotenv-linter.github.io/) | `dotenv-linter` | `**/.env` |
 | [Eastwood](https://github.com/jonase/eastwood) | `eastwood` | `**/*.{clj,cljc}` |
+| [ESLint](https://eslint.org/) | `eslint` | `**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}` |
 | [Flake8](https://flake8.pycqa.org/) | `flake8` | `**/*.py` |
 | [hadolint](https://github.com/hadolint/hadolint) | `hadolint` | `**/Dockerfile` |
 | [jsonlint](https://github.com/zaach/jsonlint) | `jsonlint` | `**/*.json` |

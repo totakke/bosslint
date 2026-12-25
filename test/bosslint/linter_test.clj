@@ -23,6 +23,11 @@
 
     "path/to/foo.ipynb"         #{:jupyter}
     "path/to/foo.java"          #{:java}
+    "path/to/foo.js"            #{:javascript}
+    "path/to/foo.jsx"           #{:javascript}
+    "path/to/foo.mjs"           #{:javascript}
+    "path/to/foo.cjs"           #{:javascript}
+    "path/to/foo.json"          #{:json}
     "path/to/README.md"         #{:markdown}
     "path/to/foo.py"            #{:python}
     "path/to/foo.pyi"           #{:python-stub}
@@ -31,6 +36,11 @@
     "path/to/foo.sh"            #{:shell}
     "path/to/foo.sql"           #{:sql}
     "path/to/foo.swift"         #{:swift}
+    "path/to/foo.ts"            #{:typescript}
+    "path/to/foo.tsx"           #{:typescript}
+    "path/to/foo.mts"           #{:typescript}
+    "path/to/foo.cts"           #{:typescript}
+    "path/to/foo.d.ts"          #{:typescript}
     "path/to/foo.yml"           #{:yaml}
     "path/to/foo.yaml"          #{:yaml}
     ".github/workflows/foo.yml" #{:yaml :workflow}
